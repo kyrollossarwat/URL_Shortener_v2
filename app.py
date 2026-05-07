@@ -110,8 +110,7 @@ def shorten():
 @app.route("/<short_code>")
 def redirect_to_url(short_code):
     with REQUEST_LATENCY.labels(operation='redirect').time():
-
-    """Look up a short code in the DB and redirect to the original URL."""
+     """Look up a short code in the DB and redirect to the original URL"""
     conn = get_db()
     row = conn.execute(
         "SELECT original_url FROM urls WHERE short_code = ?",
